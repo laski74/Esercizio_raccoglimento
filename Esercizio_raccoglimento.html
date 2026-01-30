@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scomposizione Polinomio - Tutor Interattivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady().then(() => {
+                        console.log('MathJax initial rendering complete');
+                    });
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .step-container {
+            transition: all 0.5s ease-in-out;
+            opacity: 0;
+            transform: translateY(20px);
+            display: none;
+        }
+        .step-container.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        .highlight-box {
+            transition: background-color 0.3s;
+        }
+        .term {
+            display: inline-block;
+            transition: all 0.5s;
+        }
+        /* Custom highlighting classes */
+        .bg-red-light { background-color: #fee2e2; }
+        .bg-blue-light { background-color: #dbeafe; }
+        .bg-green-light { background-color: #dcfce7; }
+        
+        .term-move {
+            position: relative;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 p-2 md:p-6 select-none">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200">
+        
+        <!-- Header -->
+        <div class="bg-indigo-700 p-6 text-white flex justify-between items-center flex-wrap gap-4">
+            <div>
+                <h1 class="text-2xl font-bold">Tutor Scomposizioni</h1>
+                <p class="opacity-80 text-sm">Esercizio n. 529 - Passo dopo Passo</p>
+            </div>
+            <div class="text-right">
+                <div class="text-xs uppercase tracking-wider opacity-70">Obiettivo</div>
+                <div class="font-mono bg-indigo-800 px-3 py-1 rounded text-sm mt-1">
+                    $(\frac{1}{2}b + 1)(b + 2c)^2$
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="flex border-b border-gray-200">
+            <button onclick="switchMode('square')" id="btn-square" class="flex-1 py-4 text-center font-medium text-indigo-700 border-b-2 border-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition">
+                🅰️ Strategia "Caccia al Quadrato"
+            </button>
+            <button onclick="switchMode('group')" id="btn-group" class="flex-1 py-4 text-center font-medium text-gray-500 hover:text-indigo-600 hover:bg-gray-50 transition">
+                🅱️ Strategia "Raggruppamento"
+            </button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="p-6 md:p-10 min-h-[400px] flex flex-col justify-between relative">
+            
+            <!-- Strategy A: Square -->
+            <div id="strategy-square" class="strategy-section">
+                <!-- Step 0 -->
+                <div class="step-data" data-step="0">
+                    <h3 class="text-lg font-bold text-gray-700 mb-2">1. Analizziamo il polinomio</h3>
+                    <p class="mb-6 text-gray-600">Abbiamo 6 termini. Osserviamo attentamente se ci sono i "pezzi" di un quadrato di binomio.</p>
+                    <div class="text-center text-2xl py-6 bg-gray-50 rounded-lg border border-gray-200">
+                        $$ \frac{1}{2}b^3 + b^2 + 2b^2c + 4c^2 + 2bc^2 + 4bc $$
+                    </div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="step-data hidden" data-step="1">
+                    <h3 class="text-lg font-bold text-blue-700 mb-2">2. Riordiniamo i termini</h3>
+                    <p class="mb-6 text-gray-600">Spostiamo vicini $b^2$, $4c^2$ e $4bc$. Noti qualcosa di familiare?</p>
+                    <div class="text-center text-2xl py-6 bg-blue-50 rounded-lg border border-blue-100">
+                        $$ (\mathbf{b^2 + 4bc + 4c^2}) + \frac{1}{2}b^3 + 2b^2c + 2bc^2 $$
+                    </div>
+                    <p class="text-sm text-center text-blue-600 mt-2">I termini in grassetto formano un quadrato perfetto!</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-data hidden" data-step="2">
+                    <h3 class="text-lg font-bold text-blue-700 mb-2">3. Comprimiamo il quadrato</h3>
+                    <p class="mb-6 text-gray-600">Sostituiamo il trinomio con il quadrato del binomio corrispondente.</p>
+                    <div class="text-center text-2xl py-6 bg-blue-50 rounded-lg border border-blue-100">
+                        $$ \color{blue}{(b+2c)^2} \color{black} + (\frac{1}{2}b^3 + 2b^2c + 2bc^2) $$
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-data hidden" data-step="3">
+                    <h3 class="text-lg font-bold text-blue-700 mb-2">4. Lavoriamo sul "Resto"</h3>
+                    <p class="mb-6 text-gray-600">Ora guardiamo la seconda parte. Dobbiamo far uscire lo stesso quadrato. Proviamo a raccogliere $\frac{1}{2}b$.</p>
+                    <div class="text-center text-2xl py-6 bg-indigo-50 rounded-lg border border-indigo-100">
+                        $$ (b+2c)^2 + \frac{1}{2}b \cdot ( \dots ) $$
+                    </div>
+                    <div class="mt-4 p-4 bg-white rounded border border-gray-200 text-sm">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>$\frac{1}{2}b^3 \div \frac{1}{2}b = b^2$</li>
+                            <li>$2b^2c \div \frac{1}{2}b = 4bc$ <span class="text-gray-400">(dividere per 1/2 = moltiplicare per 2)</span></li>
+                            <li>$2bc^2 \div \frac{1}{2}b = 4c^2$</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-data hidden" data-step="4">
+                    <h3 class="text-lg font-bold text-blue-700 mb-2">5. Sorpresa!</h3>
+                    <p class="mb-6 text-gray-600">Dentro la parentesi è riapparso esattamente il nostro trinomio quadrato!</p>
+                    <div class="text-center text-2xl py-6 bg-green-50 rounded-lg border border-green-200">
+                        $$ (b+2c)^2 + \frac{1}{2}b \underbrace{(b^2 + 4bc + 4c^2)}_{(b+2c)^2} $$
+                    </div>
+                    <div class="text-center text-2xl mt-2 font-bold text-gray-700">
+                        $$ \downarrow $$
+                        $$ (b+2c)^2 + \frac{1}{2}b(b+2c)^2 $$
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-data hidden" data-step="5">
+                    <h3 class="text-lg font-bold text-green-700 mb-2">6. Risultato Finale</h3>
+                    <p class="mb-6 text-gray-600">Ora raccogliamo il blocco comune $(b+2c)^2$ e abbiamo finito.</p>
+                    <div class="text-center text-3xl py-8 bg-green-100 rounded-lg border-2 border-green-400 text-green-900 font-bold shadow-sm">
+                        $$ (b+2c)^2 \left( 1 + \frac{1}{2}b \right) $$
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategy B: Grouping -->
+            <div id="strategy-group" class="strategy-section hidden">
+                <!-- Step 0 -->
+                <div class="step-data" data-step="0">
+                    <h3 class="text-lg font-bold text-gray-700 mb-2">1. Analizziamo per Gruppi</h3>
+                    <p class="mb-6 text-gray-600">Se non vediamo subito il quadrato, proviamo a fare gruppi da due termini.</p>
+                    <div class="text-center text-2xl py-6 bg-gray-50 rounded-lg border border-gray-200">
+                        $$ \frac{1}{2}b^3 + b^2 + 2b^2c + 4c^2 + 2bc^2 + 4bc $$
+                    </div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="step-data hidden" data-step="1">
+                    <h3 class="text-lg font-bold text-purple-700 mb-2">2. Creiamo i gruppi</h3>
+                    <p class="mb-6 text-gray-600">Mettiamo insieme i termini a coppie. Ho colorato i gruppi per distinguerli.</p>
+                    <div class="text-center text-xl md:text-2xl py-6 bg-gray-50 rounded-lg border border-gray-200">
+                        $$ \color{red}(\frac{1}{2}b^3 + b^2) \color{black}+ \color{blue}(2b^2c + 4bc) \color{black}+ \color{green}(2bc^2 + 4c^2) $$
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-data hidden" data-step="2">
+                    <h3 class="text-lg font-bold text-purple-700 mb-2">3. Raccogliamo in ogni gruppo</h3>
+                    <p class="mb-6 text-gray-600">L'obiettivo è ottenere sempre la stessa parentesi. Puntiamo a $(\frac{1}{2}b + 1)$.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="bg-red-50 p-3 rounded border border-red-100 text-center">
+                            <div class="text-red-800 font-bold text-sm mb-1">Gruppo Rosso</div>
+                            $$ b^2(\frac{1}{2}b + 1) $$
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded border border-blue-100 text-center">
+                            <div class="text-blue-800 font-bold text-sm mb-1">Gruppo Blu</div>
+                            <div class="text-xs text-gray-500 mb-1">(Raccolgo 4bc)</div>
+                            $$ 4bc(\frac{1}{2}b + 1) $$
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border border-green-100 text-center">
+                            <div class="text-green-800 font-bold text-sm mb-1">Gruppo Verde</div>
+                            <div class="text-xs text-gray-500 mb-1">(Raccolgo 4c²)</div>
+                            $$ 4c^2(\frac{1}{2}b + 1) $$
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-data hidden" data-step="3">
+                    <h3 class="text-lg font-bold text-purple-700 mb-2">4. Raccoglimento Totale</h3>
+                    <p class="mb-6 text-gray-600">La parentesi $(\frac{1}{2}b + 1)$ è comune a tutti! Mettiamola in evidenza.</p>
+                    <div class="text-center text-2xl py-6 bg-purple-50 rounded-lg border border-purple-200">
+                        $$ (\frac{1}{2}b + 1) \cdot [ \color{red}b^2 \color{black}+ \color{blue}4bc \color{black}+ \color{green}4c^2 \color{black}] $$
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-data hidden" data-step="4">
+                    <h3 class="text-lg font-bold text-green-700 mb-2">5. Riconosciamo il Quadrato</h3>
+                    <p class="mb-6 text-gray-600">Guarda cosa c'è nella parentesi quadra: è un quadrato di binomio!</p>
+                    <div class="text-center text-2xl py-6 bg-green-50 rounded-lg border border-green-200">
+                        $$ b^2 + 4bc + 4c^2 = (b+2c)^2 $$
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-data hidden" data-step="5">
+                    <h3 class="text-lg font-bold text-green-700 mb-2">6. Risultato Finale</h3>
+                    <p class="mb-6 text-gray-600">Sostituiamo e abbiamo finito.</p>
+                    <div class="text-center text-3xl py-8 bg-green-100 rounded-lg border-2 border-green-400 text-green-900 font-bold shadow-sm">
+                        $$ (\frac{1}{2}b + 1)(b + 2c)^2 $$
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-8 pt-6 border-t border-gray-200 flex justify-between items-center">
+                <button onclick="changeStep(-1)" id="btn-prev" class="px-6 py-2 rounded-lg bg-gray-200 text-gray-600 font-bold hover:bg-gray-300 disabled:opacity-30 disabled:cursor-not-allowed transition" disabled>
+                    ← Indietro
+                </button>
+                
+                <div class="text-sm text-gray-400 font-mono">
+                    Passaggio <span id="step-indicator">1</span>/6
+                </div>
+
+                <button onclick="changeStep(1)" id="btn-next" class="px-6 py-2 rounded-lg bg-indigo-600 text-white font-bold hover:bg-indigo-700 shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+                    Avanti →
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'square';
+        let currentStep = 0;
+        const totalSteps = 6; // 0 to 5
+
+        function switchMode(mode) {
+            currentMode = mode;
+            currentStep = 0;
+            
+            // Toggle Content Visibility
+            document.querySelectorAll('.strategy-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`strategy-${mode}`).classList.remove('hidden');
+
+            // Update Tab Styles
+            const btnSquare = document.getElementById('btn-square');
+            const btnGroup = document.getElementById('btn-group');
+            
+            if (mode === 'square') {
+                btnSquare.className = "flex-1 py-4 text-center font-medium text-indigo-700 border-b-2 border-indigo-700 bg-indigo-50 transition";
+                btnGroup.className = "flex-1 py-4 text-center font-medium text-gray-500 hover:text-indigo-600 hover:bg-gray-50 transition";
+            } else {
+                btnGroup.className = "flex-1 py-4 text-center font-medium text-purple-700 border-b-2 border-purple-700 bg-purple-50 transition";
+                btnSquare.className = "flex-1 py-4 text-center font-medium text-gray-500 hover:text-indigo-600 hover:bg-gray-50 transition";
+            }
+
+            updateView();
+        }
+
+        function changeStep(delta) {
+            const nextStep = currentStep + delta;
+            if (nextStep >= 0 && nextStep < totalSteps) {
+                currentStep = nextStep;
+                updateView();
+            }
+        }
+
+        function updateView() {
+            // Update Step Indicator
+            document.getElementById('step-indicator').innerText = currentStep + 1;
+
+            // Update Buttons
+            document.getElementById('btn-prev').disabled = (currentStep === 0);
+            
+            const nextBtn = document.getElementById('btn-next');
+            if (currentStep === totalSteps - 1) {
+                nextBtn.innerText = "Finito! 🎉";
+                nextBtn.disabled = true;
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.innerText = "Avanti →";
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            // Hide all steps in current mode
+            const container = document.getElementById(`strategy-${currentMode}`);
+            const steps = container.querySelectorAll('.step-data');
+            
+            steps.forEach(step => {
+                step.classList.add('hidden');
+                step.classList.remove('animate-fade-in');
+            });
+
+            // Show current step
+            const activeStep = container.querySelector(`.step-data[data-step="${currentStep}"]`);
+            if (activeStep) {
+                activeStep.classList.remove('hidden');
+                // Trigger reflow for animation if needed, or just let CSS transition handle opacity if we used it
+                // Since we are using display:none (hidden class), simpler is to just show it.
+            }
+        }
+
+        // Initialize
+        updateView();
+    </script>
+</body>
+</html>
